@@ -68,6 +68,8 @@ android_library {
     ],
     optional_uses_libs: ["com.android.extensions.appfunctions"],
     static_libs: [
+        // Isoline: shared contract for the homepage device-monitor card.
+        "isoline-monitor-aidl",
         // External dependencies
         "androidx.compose.runtime_runtime-livedata",
         "androidx.lifecycle_lifecycle-livedata-ktx",

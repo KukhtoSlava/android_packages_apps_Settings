@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Isoline: device monitor card on the Settings homepage. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@*android:color/materialColorSurfaceBright" />
+    <corners android:radius="24dp" />
+</shape>

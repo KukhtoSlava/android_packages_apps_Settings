@@ -4,7 +4,18 @@
           coreApp="true"
           android:sharedUserId="android.uid.system">
 
+    <!-- Isoline: receive live device-monitor samples on the homepage. -->
+    <uses-permission android:name="org.isoline.monitor.permission.ACCESS_MONITOR" />
+
     <original-package android:name="com.android.settings"/>
+
+    <!-- Isoline: let the homepage card check whether the monitor activity is installed. -->
+    <queries>
+        <intent>
+            <action android:name="org.isoline.monitor.action.MONITOR" />
+            <category android:name="android.intent.category.DEFAULT" />
+        </intent>
+    </queries>
 
     <!-- Permissions for reading or writing battery-related data. -->
     <permission

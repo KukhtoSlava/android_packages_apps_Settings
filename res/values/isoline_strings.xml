@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Isoline: strings of the device monitor card on the homepage. -->
+<resources>
+    <!-- Isoline: live device monitor homepage card. -->
+    <string name="isoline_device_monitor_title">Device monitor</string>
+    <string name="isoline_device_monitor_uptime">running 0 h 0 min</string>
+    <string name="isoline_device_monitor_uptime_days_hours">running %1$d d %2$d h</string>
+    <string name="isoline_device_monitor_uptime_hours_minutes">running %1$d h %2$d min</string>
+    <string name="isoline_device_monitor_processor">Processor</string>
+    <string name="isoline_device_monitor_battery">Battery</string>
+    <string name="isoline_device_monitor_memory">Memory</string>
+    <string name="isoline_device_monitor_details">Details</string>
+    <string name="isoline_device_monitor_temperature_value">%1$s °C</string>
+    <string name="isoline_device_monitor_memory_value">%1$s GB</string>
+</resources>

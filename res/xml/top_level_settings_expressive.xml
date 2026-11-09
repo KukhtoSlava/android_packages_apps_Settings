@@ -20,6 +20,12 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:key="top_level_settings">
 
+    <!-- Isoline: device monitor summary card below the homepage search bar. -->
+    <com.android.settings.homepage.IsolineDeviceMonitorPreference
+        android:key="isoline_device_monitor"
+        android:order="-150"
+        android:title="@string/isoline_device_monitor_title" />
+
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:order="-130"
         android:key="top_level_connectivity_category">
