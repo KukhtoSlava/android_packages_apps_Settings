@@ -42,11 +42,10 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
     private static final int DELAY_TIMER_MILLIS = 500;
     private static final int ACTIVITY_TRIGGER_COUNT = 3;
 
+    // Isoline: the entry shows the Isoline version and its build date.
+    private static final String KEY_ISOLINE_VERSION_PROP = "ro.isoline.version";
+    // e.g. 24.0-20261107-UNOFFICIAL-isoline_instantnoodle: the build date is the second field.
     private static final String KEY_LINEAGE_VERSION_PROP = "ro.lineage.version";
-
-    private static final String PLATLOGO_PACKAGE_NAME = "org.lineageos.lineageparts";
-    private static final String PLATLOGO_ACTIVITY_CLASS =
-            PLATLOGO_PACKAGE_NAME + ".logo.PlatLogoActivity";
 
     private final UserManager mUserManager;
     private final long[] mHits = new long[ACTIVITY_TRIGGER_COUNT];
@@ -77,8 +76,20 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
 
     @Override
     public CharSequence getSummary() {
-        return SystemProperties.get(KEY_LINEAGE_VERSION_PROP,
-                mContext.getString(R.string.unknown));
+        return getIsolineVersionSummary(mContext);
+    }
+
+    /** Isoline version and build date, e.g. "0.1 (20261107)". */
+    static CharSequence getIsolineVersionSummary(Context context) {
+        final String version = SystemProperties.get(KEY_ISOLINE_VERSION_PROP);
+        if (TextUtils.isEmpty(version)) {
+            return context.getString(R.string.unknown);
+        }
+        final String[] fields = SystemProperties.get(KEY_LINEAGE_VERSION_PROP).split("-");
+        if (fields.length < 2 || !fields[1].matches("\\d{8}")) {
+            return version;
+        }
+        return context.getString(R.string.isoline_version_summary, version, fields[1]);
     }
 
     @Override
@@ -101,8 +112,11 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
                 return true;
             }
 
+            // Isoline: Android's easter egg, as on the Android version entry.
             final Intent intent = new Intent(Intent.ACTION_MAIN)
-                     .setClassName(PLATLOGO_PACKAGE_NAME, PLATLOGO_ACTIVITY_CLASS);
+                    .setClassName(
+                            "android", com.android.internal.app.PlatLogoActivity.class.getName())
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             try {
                 mContext.startActivity(intent);
             } catch (Exception e) {

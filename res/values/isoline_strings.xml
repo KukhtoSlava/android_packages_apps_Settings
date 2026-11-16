@@ -12,4 +12,11 @@
     <string name="isoline_device_monitor_details">Details</string>
     <string name="isoline_device_monitor_temperature_value">%1$s °C</string>
     <string name="isoline_device_monitor_memory_value">%1$s GB</string>
+
+    <!-- Isoline: About phone. The ROM version (ro.isoline.version), in place of LineageOS's. -->
+    <string name="isoline_version_title">Isoline version</string>
+    <!-- %1$s: Isoline version, %2$s: build date (yyyyMMdd). -->
+    <string name="isoline_version_summary">%1$s (%2$s)</string>
+    <!-- Legal information: link to LineageOS's legal page, Isoline is based on LineageOS. -->
+    <string name="isoline_based_on_lineage_title">Based on LineageOS</string>
 </resources>

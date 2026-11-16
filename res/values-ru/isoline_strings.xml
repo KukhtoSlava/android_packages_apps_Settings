@@ -12,4 +12,8 @@
     <string name="isoline_device_monitor_details">Подробнее</string>
     <string name="isoline_device_monitor_temperature_value">%1$s °C</string>
     <string name="isoline_device_monitor_memory_value">%1$s ГБ</string>
+
+    <string name="isoline_version_title">Версия Isoline</string>
+    <string name="isoline_version_summary">%1$s (%2$s)</string>
+    <string name="isoline_based_on_lineage_title">Основано на LineageOS</string>
 </resources>

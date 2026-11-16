@@ -20,12 +20,12 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.SystemClock
-import android.os.SystemProperties
 import android.os.UserHandle
 import android.os.UserManager
 import androidx.preference.Preference
 import com.android.settings.R
 import com.android.settings.Utils
+import com.android.internal.app.PlatLogoActivity
 import com.android.settings.contract.TAG_DEVICE_STATE_PREFERENCE
 import com.android.settingslib.RestrictedLockUtils
 import com.android.settingslib.RestrictedLockUtilsInternal
@@ -47,7 +47,7 @@ class LineageVersionDetailPreference :
         get() = R.string.os_firmware_version_purpose
 
     override val title: Int
-        get() = org.lineageos.platform.internal.R.string.lineage_version
+        get() = R.string.isoline_version_title
 
     override val indexable
         get() = false
@@ -55,8 +55,9 @@ class LineageVersionDetailPreference :
     override fun tags(context: Context) = arrayOf(TAG_DEVICE_STATE_PREFERENCE)
 
     override fun intent(context: Context): Intent? =
+        // Isoline: Android's easter egg, as on the Android version entry.
         Intent(Intent.ACTION_MAIN)
-            .setClassName(PLATLOGO_PACKAGE_NAME, PLATLOGO_ACTIVITY_CLASS)
+            .setClassName("android", PlatLogoActivity::class.java.name)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
@@ -66,7 +67,7 @@ class LineageVersionDetailPreference :
     }
 
     override fun getSummary(context: Context): CharSequence =
-        SystemProperties.get(LINEAGE_VERSION_PROPERTY, context.getString(R.string.unknown));
+        LineageVersionDetailPreferenceController.getIsolineVersionSummary(context)
 
     // return true swallows the click event, while return false will start the intent
     override fun onPreferenceClick(preference: Preference): Boolean {
@@ -104,11 +105,6 @@ class LineageVersionDetailPreference :
     companion object {
         const val ACTIVITY_TRIGGER_COUNT = 3
         const val DELAY_TIMER_MILLIS = 500L
-
-        const val LINEAGE_VERSION_PROPERTY: String = "ro.lineage.version"
-
-        const val PLATLOGO_PACKAGE_NAME: String = "org.lineageos.lineageparts"
-        const val PLATLOGO_ACTIVITY_CLASS: String = PLATLOGO_PACKAGE_NAME + ".logo.PlatLogoActivity"
     }
 }
 // LINT.ThenChange(LineageVersionDetailPreferenceController.java)
